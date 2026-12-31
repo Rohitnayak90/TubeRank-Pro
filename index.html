@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TubeRank Pro — YouTube SEO Generator</title>
+<style>
+  :root{
+    --bg:#0f1117; --card:#1a1d27; --card2:#222636; --text:#f2f3f7; --muted:#9aa3b2;
+    --accent:#ff3b30; --accent2:#ff9500; --green:#30d158; --border:#2c3145; --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding:16px; padding-bottom:40px}
+  .wrap{max-width:720px; margin:0 auto}
+  header{text-align:center; padding:18px 0 6px}
+  header .logo{font-size:44px; line-height:1}
+  header h1{margin:8px 0 4px; font-size:30px; letter-spacing:.3px}
+  header h1 span{color:var(--accent)}
+  header p{margin:0; color:var(--muted); font-size:14px}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-top:16px}
+  label{display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; font-weight:600}
+  label:first-child{margin-top:0}
+  input,select,textarea{width:100%; background:var(--card2); border:1px solid var(--border); color:var(--text);
+    border-radius:12px; padding:13px 14px; font-size:16px; outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  textarea{resize:vertical; min-height:64px; font-family:inherit}
+  .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  .hint{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5}
+  .hint a{color:var(--accent2)}
+  button{cursor:pointer; border:none; border-radius:12px; font-weight:700; font-size:16px}
+  .primary{width:100%; margin-top:18px; padding:16px; color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .primary:disabled{opacity:.55}
+  .ghost{background:var(--card2); color:var(--text); border:1px solid var(--border); padding:10px 14px; font-size:14px}
+  .section{margin-top:16px}
+  .section-head{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px}
+  .section-head h3{margin:0; font-size:16px}
+  .copy-btn{background:var(--card2); color:var(--accent2); border:1px solid var(--border);
+    padding:7px 12px; font-size:13px; border-radius:9px; white-space:nowrap}
+  .out{background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:13px 14px;
+    white-space:pre-wrap; word-break:break-word; font-size:15px; line-height:1.55}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{background:#2a2f45; border:1px solid var(--border); padding:7px 11px; border-radius:999px; font-size:13px}
+  .ratings{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .rating{background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:14px; text-align:center}
+  .rating .num{font-size:34px; font-weight:800}
+  .rating .lbl{color:var(--muted); font-size:13px; margin-top:2px}
+  .bar{height:8px; background:#333a55; border-radius:99px; margin-top:10px; overflow:hidden}
+  .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--accent2),var(--green)); border-radius:99px}
+  .ok{color:var(--green)} .warn{color:var(--accent2)} .err{color:#ff6b60}
+  #status{margin-top:14px; font-size:14px; text-align:center; min-height:20px}
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+  .hidden{display:none}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:26px; line-height:1.6}
+  .hist-item{padding:11px 12px; background:var(--card2); border:1px solid var(--border); border-radius:12px; margin-top:9px; font-size:14px; cursor:pointer}
+  .hist-item small{color:var(--muted); display:block; margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🚀</div>
+    <h1>Tube<span>Rank</span> Pro</h1>
+    <p>AI-Powered YouTube SEO Generator — topic dalo, pura SEO kit pao</p>
+  </header>
+
+  <div class="card">
+    <label for="topic">🎬 Video ka Topic *</label>
+    <textarea id="topic" placeholder="Jaise: Mahadev ne vish kyun piya, Neelkanth ka rahasya"></textarea>
+
+    <div class="row">
+      <div>
+        <label for="channel">📺 Channel Type</label>
+        <select id="channel">
+          <option value="mythology">KNOW YOUR ROOT (Mythology / Bhakti)</option>
+          <option value="construction">3D Building Wala (Construction)</option>
+          <option value="animal">Bejubaan Dost (Animal Emotional)</option>
+          <option value="general">General / Dusra Channel</option>
+        </select>
+      </div>
+      <div>
+        <label for="format">📱 Video Format</label>
+        <select id="format">
+          <option value="Shorts (45-60 second)">Shorts (45-60 second)</option>
+          <option value="Long Video (5-10 minute)">Long Video (5-10 minute)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="apiKey">🔑 Gemini API Key (optional — AI ke liye)</label>
+    <input id="apiKey" type="password" placeholder="Apni Gemini API key yahan dalo" autocomplete="off">
+    <div class="hint">
+      Key daloge to AI se best SEO banega. Key nahi hai to bhi basic template SEO ban jayega.
+      Key sirf tumhare phone mein save hoti hai, kahin bheji nahi jati (sirf Google Gemini ko).
+      Free key yahan se milegi: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+    </div>
+
+    <label for="model">🤖 Gemini Model</label>
+    <input id="model" type="text" value="gemini-2.0-flash">
+
+    <button class="primary" id="generateBtn">⚡ SEO Kit Banao</button>
+    <div id="status"></div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="ratings">
+        <div class="rating">
+          <div class="num" id="seoNum">–</div>
+          <div class="lbl">SEO Rating</div>
+          <div class="bar"><i id="seoBar" style="width:0%"></i></div>
+        </div>
+        <div class="rating">
+          <div class="num" id="viralNum">–</div>
+          <div class="lbl">Viral Chance (andaaz)</div>
+          <div class="bar"><i id="viralBar" style="width:0%"></i></div>
+        </div>
+      </div>
+      <p class="hint" style="text-align:center">Rating sirf andaaz hai, viral hone ki guarantee koi nahi de sakta. Hook aur retention sabse zyada matter karta hai.</p>
+
+      <div class="section">
+        <div class="section-head"><h3>🪝 Pehle 3 Second ka Hook</h3><button class="copy-btn" data-copy="hookOut">Copy</button></div>
+        <div class="out" id="hookOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>🔍 Searching Keywords</h3><button class="copy-btn" data-copy="kwOut">Copy</button></div>
+        <div class="chips" id="kwChips"></div>
+        <div class="out hidden" id="kwOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>🏆 Best Title Options</h3><button class="copy-btn" data-copy="titleOut">Copy</button></div>
+        <div class="out" id="titleOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>📝 Description</h3><button class="copy-btn" data-copy="descOut">Copy</button></div>
+        <div class="out" id="descOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>🏷️ Search Tags <span id="tagCount" class="hint"></span></h3><button class="copy-btn" data-copy="tagsOut">Copy</button></div>
+        <div class="out" id="tagsOut"></div>
+        <p class="hint">Har tag alag hai aur total 500 character limit ke andar hai. YouTube Studio ke Tags box mein paste kar do.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>📌 Pinned Comment</h3><button class="copy-btn" data-copy="pinOut">Copy</button></div>
+        <div class="out" id="pinOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>📸 Instagram Caption</h3><button class="copy-btn" data-copy="igOut">Copy</button></div>
+        <div class="out" id="igOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>👍 Facebook Caption</h3><button class="copy-btn" data-copy="fbOut">Copy</button></div>
+        <div class="out" id="fbOut"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h3>💡 Upload Tips</h3></div>
+        <div class="out" id="tipsOut"></div>
+      </div>
+
+      <div class="actions">
+        <button class="ghost" id="copyAllBtn">📋 Pura Kit Copy Karo</button>
+        <button class="ghost" id="downloadBtn">⬇️ Kit Download (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="historyCard">
+    <div class="section-head"><h3>🕘 Purane SEO Kits</h3><button class="copy-btn" id="clearHistBtn">Saaf Karo</button></div>
+    <div id="historyList"><p class="hint">Abhi koi kit nahi bana. Pehla kit banao, yahan save ho jayega.</p></div>
+  </div>
+
+  <footer>TubeRank Pro • Rohit Nayak ke channels ke liye banaya gaya<br>
+  Settings yaad rakho: AI disclosure ON • Not made for kids • Shaam 7:30 upload best</footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CHANNELS = {
+  mythology:   {name:"KNOW YOUR ROOT", cta:"Subscribe karo", word:"JAI", emoji:"🙏",
+                tags:["bhakti kahani","hindi kahani","sanatan dharma","devotional shorts","mythology hindi"],
+                hashtags:"#shorts #bhakti #hindikahani"},
+  construction:{name:"3D Building Wala", cta:"Subscribe karo", word:"BUILDING", emoji:"🏗️",
+                tags:["construction hindi","3d animation","engineering hindi","building construction","civil engineering"],
+                hashtags:"#shorts #construction #3danimation"},
+  animal:      {name:"Bejubaan Dost", cta:"Subscribe karo", word:"DOST", emoji:"🐘",
+                tags:["animal story hindi","emotional kahani","janwar kahani","dil ko chhu lene wali kahani","hindi story"],
+                hashtags:"#shorts #animalstory #emotional"},
+  general:     {name:"hamare channel", cta:"Subscribe karo", word:"YES", emoji:"🔥",
+                tags:["hindi video","viral shorts","trending hindi","interesting facts hindi","hindi shorts"],
+                hashtags:"#shorts #viral #hindi"}
+};
+let lastKit = null;
+
+// ---- Key / model yaad rakho (sirf is device par) ----
+$("apiKey").value = localStorage.getItem("trp_api_key") || "";
+$("model").value  = localStorage.getItem("trp_model") || "gemini-2.0-flash";
+$("apiKey").addEventListener("change", e => localStorage.setItem("trp_api_key", e.target.value.trim()));
+$("model").addEventListener("change",  e => localStorage.setItem("trp_model",  e.target.value.trim()));
+
+function setStatus(msg, cls){ const s=$("status"); s.textContent=msg; s.className=cls||""; }
+function cleanTopic(t){ return t.trim().replace(/\s+/g," "); }
+function titleCase(t){ return t.replace(/\w\S*/g, w => w.charAt(0).toUpperCase()+w.slice(1)); }
+
+// Tags: har tag alag + total 500 character limit (comma samet)
+function fitTags(tags){
+  const seen = new Set(), out = [];
+  let total = 0;
+  for(const raw of tags){
+    const t = String(raw||"").toLowerCase().trim().replace(/\s+/g," ").replace(/,/g,"");
+    if(!t || seen.has(t)) continue;
+    const add = t.length + (out.length ? 2 : 0); // ", " separator
+    if(total + add > 500) continue;
+    seen.add(t); out.push(t); total += add;
+  }
+  return out;
+}
+
+// ---- Bina key ke basic template SEO ----
+function templateKit(topic, chKey, format){
+  const ch = CHANNELS[chKey];
+  const t = cleanTopic(topic), tc = titleCase(t), low = t.toLowerCase();
+  const keywords = [low, low+" hindi", low+" kahani", low+" kya hai", low+" ka rahasya",
+                    low+" full story", low+" shorts", low+" explained hindi"];
+  const titles = [
+    tc+"? "+ch.emoji+" Asli Sach Jo Koi Nahi Batata #shorts",
+    "99% Log Nahi Jaante: "+tc+" 😱 #shorts",
+    tc+" | Poori Kahani Hindi Mein "+ch.emoji+" #shorts",
+    "Aakhir "+tc+"? Jawab Sunke Hairaan Ho Jaoge 🔥 #shorts"
+  ];
+  const description =
+    low+" — is video mein poori baat aasan Hindi mein samjhayi gayi hai.\n\n"+
+    tc+" ke peeche ka asli sach aur rahasya jaanne ke liye video aakhir tak dekho.\n\n"+
+    "Comment mein sirf ek shabd likho: "+ch.word+" "+ch.emoji+"\n"+
+    ch.name+" ko "+ch.cta+", roz nayi video milegi bilkul free!\n"+
+    ch.hashtags;
+  const tags = fitTags([...keywords, ...ch.tags, ch.name.toLowerCase(), "youtube shorts hindi"]);
+  return {
+    hook: "Ruko! "+tc+" — iska jawab 99% logon ko nahi pata! "+ch.emoji,
+    keywords, titles, description, tags,
+    pinnedComment: ch.emoji+" Ek sawaal aap sabse — "+low+" par aapki kya raay hai? Comment mein sirf ek shabd likho: "+ch.word+". Aisi hi video ke liye "+ch.name+" ko "+ch.cta+"!",
+    instagramCaption: tc+" "+ch.emoji+"\nPoori kahani video mein dekho!\nComment mein likho: "+ch.word+"\nFollow karo roz nayi kahani ke liye ❤️\n"+ch.hashtags.replace("#shorts","#reels"),
+    facebookCaption: tc+" "+ch.emoji+"\nVideo aakhir tak dekho aur apni raay comment mein batao — "+ch.word+" likho!\nFollow karo aur share karo taaki ye kahani sab tak pahunche 🙏\n"+ch.hashtags.replace("#shorts","#reels"),
+    seoRating: 78, viralRating: 60,
+    tips: ["Pehle 3 second mein hook bolo — voice, visual aur screen text teeno mein.",
+           "Shaam 7:30 baje upload karo, audience sabse zyada active hoti hai.",
+           "AI disclosure ON rakho, audience 'Not made for kids' rakho.",
+           "Gemini API key daloge to AI se aur behtar, searching-keyword wala SEO banega."],
+    source: "template"
+  };
+}
+
+// ---- Gemini AI se SEO ----
+async function geminiKit(topic, chKey, format, apiKey, model){
+  const ch = CHANNELS[chKey];
+  const prompt =
+`Tum ek expert YouTube SEO specialist ho. Hindi/Hinglish audience ke liye SEO kit banao.
+
+Topic: ${topic}
+Channel: ${ch.name}
+Format: ${format}
+
+Rules:
+- Searching keywords woh phrases rakho jo log sach mein YouTube par search karte hain (Hinglish spelling mein).
+- Title mein sabse strong searching phrase shuru mein rakho, curiosity wala sawaal rakho, aakhir mein #shorts (agar Shorts hai).
+- Description ki pehli line mein sabse bada searching keyword rakho. Description mein comment keyword aur "${ch.cta}" CTA rakho. Sirf 3 hashtags.
+- Tags: 15-20 tags, HAR tag bilkul alag (ek jaise repeat mat karo), total lambai comma samet 500 character se kam.
+- Pinned comment mein ek shabd comment karne ko bolo aur Subscribe CTA rakho.
+- Instagram/Facebook caption mein "Follow karo" CTA rakho.
+- Hook pehle 3 second ke liye sabse bada sawaal/emotion rakho.
+- Respectful bhasha rakho, khaas karke dharmik topic par.
+- seoRating aur viralRating 0-100 ke beech imaandari se do, 100 kabhi mat do.
+
+Sirf valid JSON do, koi extra text nahi. Format:
+{"hook":"...","keywords":["..."],"titles":["...","...","...","..."],"description":"...","tags":["..."],"pinnedComment":"...","instagramCaption":"...","facebookCaption":"...","seoRating":85,"viralRating":65,"tips":["...","...","..."]}`;
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/"+
+              encodeURIComponent(model)+":generateContent?key="+encodeURIComponent(apiKey);
+  const res = await fetch(url, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      contents:[{parts:[{text:prompt}]}],
+      generationConfig:{temperature:0.8, responseMimeType:"application/json"}
+    })
+  });
+  if(!res.ok){
+    const txt = await res.text().catch(()=> "");
+    throw new Error("Gemini error ("+res.status+"). Key ya model check karo. "+txt.slice(0,160));
+  }
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("") || "";
+  const kit = JSON.parse(text.replace(/```json|```/g,"").trim());
+  kit.tags = fitTags(kit.tags || []);
+  kit.keywords = [...new Set((kit.keywords||[]).map(k=>String(k).trim()).filter(Boolean))];
+  kit.seoRating = Math.min(98, Math.max(0, Number(kit.seoRating)||80));
+  kit.viralRating = Math.min(95, Math.max(0, Number(kit.viralRating)||60));
+  kit.source = "gemini";
+  return kit;
+}
+
+function renderKit(kit, topic){
+  lastKit = {...kit, topic};
+  $("result").classList.remove("hidden");
+  $("seoNum").textContent = kit.seoRating+"%";
+  $("viralNum").textContent = kit.viralRating+"%";
+  $("seoBar").style.width = kit.seoRating+"%";
+  $("viralBar").style.width = kit.viralRating+"%";
+  $("hookOut").textContent = kit.hook || "";
+  $("kwChips").innerHTML = "";
+  (kit.keywords||[]).forEach(k=>{
+    const s=document.createElement("span"); s.className="chip"; s.textContent=k; $("kwChips").appendChild(s);
+  });
+  $("kwOut").textContent = (kit.keywords||[]).join(", ");
+  $("titleOut").textContent = (kit.titles||[]).map((t,i)=>(i+1)+". "+t).join("\n");
+  $("descOut").textContent = kit.description || "";
+  const tagStr = (kit.tags||[]).join(", ");
+  $("tagsOut").textContent = tagStr;
+  $("tagCount").textContent = "("+(kit.tags||[]).length+" tags, "+tagStr.length+"/500 character)";
+  $("pinOut").textContent = kit.pinnedComment || "";
+  $("igOut").textContent = kit.instagramCaption || "";
+  $("fbOut").textContent = kit.facebookCaption || "";
+  $("tipsOut").textContent = (kit.tips||[]).map(t=>"• "+t).join("\n");
+  $("result").scrollIntoView({behavior:"smooth"});
+}
+
+function kitToText(k){
+  return "TubeRank Pro SEO Kit\nTopic: "+k.topic+"\n"+
+    "SEO Rating: "+k.seoRating+"% | Viral Chance: "+k.viralRating+"%\n\n"+
+    "HOOK:\n"+k.hook+"\n\nSEARCHING KEYWORDS:\n"+(k.keywords||[]).join(", ")+
+    "\n\nTITLE OPTIONS:\n"+(k.titles||[]).map((t,i)=>(i+1)+". "+t).join("\n")+
+    "\n\nDESCRIPTION:\n"+k.description+
+    "\n\nTAGS ("+(k.tags||[]).join(", ").length+"/500):\n"+(k.tags||[]).join(", ")+
+    "\n\nPINNED COMMENT:\n"+k.pinnedComment+
+    "\n\nINSTAGRAM CAPTION:\n"+k.instagramCaption+
+    "\n\nFACEBOOK CAPTION:\n"+k.facebookCaption+
+    "\n\nTIPS:\n"+(k.tips||[]).map(t=>"- "+t).join("\n");
+}
+
+// ---- History (device par save) ----
+function loadHistory(){ try{ return JSON.parse(localStorage.getItem("trp_history")||"[]"); }catch(e){ return []; } }
+function saveHistory(kit, topic){
+  const h = loadHistory();
+  h.unshift({topic, date:new Date().toLocaleString("hi-IN"), kit});
+  localStorage.setItem("trp_history", JSON.stringify(h.slice(0,20)));
+  renderHistory();
+}
+function renderHistory(){
+  const h = loadHistory(), box = $("historyList");
+  if(!h.length){ box.innerHTML = '<p class="hint">Abhi koi kit nahi bana. Pehla kit banao, yahan save ho jayega.</p>'; return; }
+  box.innerHTML = "";
+  h.forEach(item=>{
+    const d=document.createElement("div"); d.className="hist-item";
+    d.textContent = item.topic;
+    const s=document.createElement("small"); s.textContent = item.date+" • Tap karke kit dobara kholo";
+    d.appendChild(s);
+    d.addEventListener("click", ()=>{ $("topic").value=item.topic; renderKit(item.kit, item.topic); });
+    box.appendChild(d);
+  });
+}
+$("clearHistBtn").addEventListener("click", ()=>{ localStorage.removeItem("trp_history"); renderHistory(); });
+renderHistory();
+
+// ---- Copy buttons ----
+async function copyText(text, btn){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  if(btn){ const old=btn.textContent; btn.textContent="✅ Copy ho gaya"; setTimeout(()=>btn.textContent=old,1500); }
+}
+document.querySelectorAll("[data-copy]").forEach(btn=>{
+  btn.addEventListener("click", ()=> copyText($(btn.dataset.copy).textContent, btn));
+});
+$("copyAllBtn").addEventListener("click", e=>{ if(lastKit) copyText(kitToText(lastKit), e.target); });
+$("downloadBtn").addEventListener("click", ()=>{
+  if(!lastKit) return;
+  const blob = new Blob([kitToText(lastKit)], {type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="tuberank-seo-kit.txt"; a.click(); URL.revokeObjectURL(a.href);
+});
+
+// ---- Generate ----
+$("generateBtn").addEventListener("click", async ()=>{
+  const topic = cleanTopic($("topic").value);
+  if(!topic){ setStatus("⚠️ Pehle video ka topic likho.", "warn"); $("topic").focus(); return; }
+  const chKey = $("channel").value, format = $("format").value;
+  const apiKey = $("apiKey").value.trim(), model = $("model").value.trim() || "gemini-2.0-flash";
+  localStorage.setItem("trp_api_key", apiKey);
+  localStorage.setItem("trp_model", model);
+  const btn = $("generateBtn"); btn.disabled = true;
+  try{
+    let kit;
+    if(apiKey){
+      setStatus("🤖 Gemini AI SEO bana raha hai, thoda ruko...");
+      kit = await geminiKit(topic, chKey, format, apiKey, model);
+      setStatus("✅ AI SEO kit taiyaar hai!", "ok");
+    }else{
+      kit = templateKit(topic, chKey, format);
+      setStatus("✅ Basic SEO kit taiyaar hai. Gemini key daloge to AI wala aur behtar banega.", "ok");
+    }
+    renderKit(kit, topic);
+    saveHistory(kit, topic);
+  }catch(err){
+    console.error(err);
+    const kit = templateKit(topic, chKey, format);
+    renderKit(kit, topic);
+    saveHistory(kit, topic);
+    setStatus("⚠️ AI se nahi bana ("+err.message+") — basic kit de diya hai.", "err");
+  }finally{ btn.disabled = false; }
+});
+</script>
+</body>
+</html>
